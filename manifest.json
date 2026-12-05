@@ -2,7 +2,7 @@
   "name": "KETTLE PRO - Trening i Rzeźba",
   "short_name": "KETTLE PRO",
   "description": "Osobisty asystent treningowy FBW z kettlebell, dipami i kalkulatorem kalorii",
-  "start_url": "./trening_app.html",
+  "./index.html": "./trening_app.html",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#f97316",
