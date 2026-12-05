@@ -1,0 +1,1266 @@
+```html
+<!DOCTYPE html>
+<html lang="pl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KETTLE PRO // Twój Asystent Treningowy</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome dla ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#0b0f19',
+                        cardbg: '#131a2a',
+                        cardborder: '#1e293b',
+                        neon: '#a3e635', // Energetyczna limonka (lime-400)
+                        neonhover: '#84cc16', // lime-500
+                        accentorange: '#f97316',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Niestandardowy pasek przewijania */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a3e635;
+        }
+        .tab-active {
+            color: #0b0f19;
+            background-color: #a3e635;
+            box-shadow: 0 0 15px rgba(163, 230, 53, 0.35);
+        }
+        .checkbox-custom:checked + div {
+            background-color: #a3e635;
+            border-color: #a3e635;
+        }
+        .checkbox-custom:checked + div svg {
+            display: block;
+        }
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(163, 230, 53, 0.4); }
+            50% { border-color: rgba(163, 230, 53, 1); }
+        }
+        .timer-running {
+            animation: pulse-border 1.5s infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-8">
+
+    <!-- Nagłówek aplikacji -->
+    <header class="sticky top-0 z-30 bg-darkbg/90 backdrop-blur-md border-b border-cardborder px-4 py-3">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-neon/10 border border-neon/30 flex items-center justify-center text-neon">
+                    <i class="fa-solid fa-dumbbell text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg tracking-tight leading-none text-white">KETTLE <span class="text-neon">PRO</span></h1>
+                    <p class="text-xs text-slate-400 mt-0.5">Cel: Rzeźba • 2x10kg KB + Hantle + Guma</p>
+                </div>
+            </div>
+            
+            <button onclick="openResetModal()" class="text-xs font-medium text-slate-400 hover:text-red-400 bg-cardbg border border-cardborder hover:border-red-500/40 px-3 py-2 rounded-xl transition flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate-right"></i>
+                <span class="hidden sm:inline">Resetuj sesję</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Główna zawartość -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 pt-5">
+        
+        <!-- Nawigacja Desktopowa (górna) -->
+        <nav class="hidden md:grid grid-cols-4 gap-2 bg-cardbg p-1.5 rounded-2xl border border-cardborder mb-6">
+            <button onclick="switchTab('warmup')" id="nav-desk-warmup" class="tab-btn py-2.5 px-4 rounded-xl font-semibold text-sm transition flex items-center justify-center gap-2 tab-active">
+                <i class="fa-solid fa-fire"></i> 1. Rozgrzewka
+            </button>
+            <button onclick="switchTab('fbw')" id="nav-desk-fbw" class="tab-btn py-2.5 px-4 rounded-xl font-semibold text-sm text-slate-400 hover:text-white transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-bolt"></i> 2. Obwód FBW
+            </button>
+            <button onclick="switchTab('arms')" id="nav-desk-arms" class="tab-btn py-2.5 px-4 rounded-xl font-semibold text-sm text-slate-400 hover:text-white transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-hand-fist"></i> 3. Ramiona & Dipy
+            </button>
+            <button onclick="switchTab('diet')" id="nav-desk-diet" class="tab-btn py-2.5 px-4 rounded-xl font-semibold text-sm text-slate-400 hover:text-white transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-chart-pie"></i> 4. Kalorie & Suple
+            </button>
+        </nav>
+
+        <!-- ==================== SEKCJA 1: ROZGRZEWKA ==================== -->
+        <section id="tab-warmup" class="tab-content space-y-6">
+            <div class="bg-cardbg border border-cardborder rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-neon bg-neon/10 px-2.5 py-1 rounded-lg">Czas: ok. 8-10 min</span>
+                    <h2 class="text-xl font-bold mt-2">Kompleksowa Rozgrzewka</h2>
+                    <p class="text-sm text-slate-400 mt-1">Masz być lekko spocony i rozgrzany, ale nie zmęczony. Przygotuj gumę oporową i jeden kettel 10 kg.</p>
+                </div>
+                <div class="bg-darkbg border border-cardborder rounded-xl p-3 text-center shrink-0 min-w-[120px]">
+                    <div class="text-xs text-slate-400">Postęp</div>
+                    <div id="warmup-progress-text" class="text-xl font-extrabold text-neon mt-0.5">0 / 11</div>
+                </div>
+            </div>
+
+            <!-- Wbudowany Timer 60s do rozgrzewki -->
+            <div id="warmup-timer-card" class="bg-cardbg border border-cardborder rounded-2xl p-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 rounded-xl bg-accentorange/10 border border-accentorange/30 flex items-center justify-center text-accentorange text-xl">
+                        <i class="fa-solid fa-stopwatch"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-400 font-medium">Timer: Pajacyki / Bieg w miejscu</div>
+                        <div id="warmup-timer-display" class="text-2xl font-black font-mono text-white">01:00</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="toggleWarmupTimer()" id="warmup-timer-btn" class="bg-neon hover:bg-neonhover text-darkbg font-bold px-4 py-2.5 rounded-xl text-sm transition">
+                        <i class="fa-solid fa-play mr-1"></i> Start
+                    </button>
+                    <button onclick="resetWarmupTimer()" class="bg-darkbg hover:bg-slate-800 border border-cardborder text-slate-300 px-3 py-2.5 rounded-xl text-sm transition" title="Resetuj timer">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lista zadań rozgrzewki -->
+            <div id="warmup-list" class="space-y-5">
+                <!-- Generowane przez JS -->
+            </div>
+        </section>
+
+        <!-- ==================== SEKCJA 2: TRENING OBWODOWY FBW ==================== -->
+        <section id="tab-fbw" class="tab-content hidden space-y-6">
+            
+            <!-- Panel sterowania obwodami i timerem przerwy -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Licznik obwodów -->
+                <div class="bg-cardbg border border-cardborder rounded-2xl p-5 flex flex-col justify-between">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-neon bg-neon/10 px-2.5 py-1 rounded-lg">Cel: 4–5 obwodów</span>
+                            <h2 class="text-lg font-bold mt-2">Ukończone obwody</h2>
+                            <p class="text-xs text-slate-400 mt-0.5">Wykonuj 6 ćwiczeń jedno po drugim bez przerwy.</p>
+                        </div>
+                        <div class="text-right">
+                            <span id="circuit-count" class="text-4xl font-black text-neon">0</span>
+                            <span class="text-lg font-bold text-slate-500">/ 5</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t border-cardborder flex items-center gap-2">
+                        <button onclick="completeCircuit()" class="flex-1 bg-neon hover:bg-neonhover text-darkbg font-extrabold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-neon/10">
+                            <i class="fa-solid fa-check-double"></i> Zakończ obwód (+1)
+                        </button>
+                        <button onclick="adjustCircuit(-1)" class="bg-darkbg hover:bg-slate-800 border border-cardborder text-slate-400 hover:text-white py-2.5 px-3.5 rounded-xl text-sm transition" title="Cofnij obwód">
+                            -1
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stoper przerwy między obwodami -->
+                <div id="rest-timer-card" class="bg-cardbg border border-cardborder rounded-2xl p-5 flex flex-col justify-between">
+                    <div class="flex items-start justify-between">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-accentorange bg-accentorange/10 px-2.5 py-1 rounded-lg">Przerwa po obwodzie</span>
+                            <h2 class="text-lg font-bold mt-2">Timer Odpoczynku</h2>
+                            <p class="text-xs text-slate-400 mt-0.5">Zalecane 90–120 sek. przed kolejną rundą.</p>
+                        </div>
+                        <div id="rest-timer-display" class="text-3xl font-black font-mono text-white">01:30</div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-cardborder flex items-center gap-2">
+                        <button onclick="startRestTimer(90)" class="flex-1 bg-darkbg hover:bg-slate-800 border border-cardborder hover:border-neon text-white font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition">
+                            90s Start
+                        </button>
+                        <button onclick="startRestTimer(120)" class="flex-1 bg-darkbg hover:bg-slate-800 border border-cardborder hover:border-neon text-white font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition">
+                            120s Start
+                        </button>
+                        <button onclick="stopRestTimer()" class="bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 py-2.5 px-3.5 rounded-xl text-sm transition" title="Zatrzymaj">
+                            <i class="fa-solid fa-stop"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pro Tip Box -->
+            <div class="bg-gradient-to-r from-neon/10 to-transparent border-l-4 border-neon rounded-r-xl p-4 flex items-start gap-3">
+                <i class="fa-solid fa-lightbulb text-neon mt-0.5"></i>
+                <p class="text-xs sm:text-sm text-slate-300">
+                    <strong class="text-white">Pro Tip (Tempo):</strong> Jeśli 10 kg wydaje Ci się za lekkie w którymś ćwiczeniu, <strong>zwolnij fazę opuszczania ciężaru do 3 sekund</strong>. Zwiększysz czas napięcia mięśniowego (TUT) bez dokładania żelastwa!
+                </p>
+            </div>
+
+            <!-- Lista 6 ćwiczeń obwodu -->
+            <div class="space-y-3" id="fbw-exercises-list">
+                <!-- Generowane przez JS -->
+            </div>
+        </section>
+
+        <!-- ==================== SEKCJA 3: RAMIONA & DIPY ==================== -->
+        <section id="tab-arms" class="tab-content hidden space-y-6">
+            
+            <!-- Stoper 60s dla ramion -->
+            <div id="arms-timer-card" class="bg-cardbg border border-cardborder rounded-2xl p-4 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-neon/10 border border-neon/30 flex items-center justify-center text-neon text-lg">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-slate-400">Przerwa między seriami / superserią</div>
+                        <div id="arms-timer-display" class="text-2xl font-black font-mono text-white">01:00</div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="startArmsTimer(60)" class="bg-neon hover:bg-neonhover text-darkbg font-bold px-4 py-2 rounded-xl text-sm transition">
+                        <i class="fa-solid fa-play mr-1"></i> 60s
+                    </button>
+                    <button onclick="stopArmsTimer()" class="bg-darkbg hover:bg-slate-800 border border-cardborder text-slate-300 px-3 py-2 rounded-xl text-sm transition">
+                        <i class="fa-solid fa-stop"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Biceps & Triceps -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-lg font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-dumbbell text-neon"></i> Biceps & Triceps (Dodatek)
+                    </h2>
+                    <span class="text-xs text-slate-400">2x10kg KB + 2x5kg Hantle</span>
+                </div>
+                <div id="arms-exercises-list" class="space-y-3">
+                    <!-- Generowane przez JS -->
+                </div>
+            </div>
+
+            <!-- Plan Progresji Dipów na Krzesłach -->
+            <div class="bg-cardbg border border-cardborder rounded-2xl p-5 space-y-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-accentorange bg-accentorange/10 px-2.5 py-1 rounded-lg">Klatka & Triceps</span>
+                    <h2 class="text-lg font-bold mt-2">Plan Progresji Dipów na Krzesłach</h2>
+                    <p class="text-xs text-slate-400 mt-1">Wybierz swój aktualny poziom zaawansowania, aby śledzić cel treningowy.</p>
+                </div>
+
+                <!-- Wybór poziomu dipów -->
+                <div id="dips-levels-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <!-- Generowane przez JS -->
+                </div>
+
+                <!-- Zasady bezpieczeństwa -->
+                <div class="bg-darkbg border border-red-500/20 rounded-xl p-4 mt-4">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-red-400 flex items-center gap-1.5 mb-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Obowiązkowe zasady bezpieczeństwa (80 kg wagi)
+                    </h3>
+                    <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+                        <li><strong>Stabilizacja krzeseł:</strong> Dosuń je do ściany lub postaw na macie antypoślizgowej, aby nie rozjechały się na boki.</li>
+                        <li><strong>Neutralne nadgarstki:</strong> Nie wykręcaj dłoni – ciężar ma przechodzić przez środek dłoni w linii przedramienia.</li>
+                        <li><strong>Kąt 90 stopni w łokciach:</strong> Nie schodź zbyt głęboko, jeśli czujesz kłucie lub dyskomfort z przodu barku.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SEKCJA 4: KALORIE & SUPLEMENTY ==================== -->
+        <section id="tab-diet" class="tab-content hidden space-y-6">
+            
+            <!-- Kalkulator Mifflina-St Jeora -->
+            <div class="bg-cardbg border border-cardborder rounded-2xl p-5 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-neon bg-neon/10 px-2.5 py-1 rounded-lg">Wzór Mifflina-St Jeora</span>
+                        <h2 class="text-lg font-bold mt-2">Kalkulator Zapotrzebowania (Rzeźba)</h2>
+                    </div>
+                    <span class="text-xs text-slate-400 bg-darkbg px-3 py-1.5 rounded-lg border border-cardborder">
+                        <i class="fa-solid fa-mobile-screen-button text-neon mr-1"></i> Śledź w apce: <strong>Fitatu</strong>
+                    </span>
+                </div>
+
+                <!-- Formularz danych -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Waga (kg)</label>
+                        <input type="number" id="calc-weight" value="80" min="40" max="200" oninput="calculateCalories()" class="w-full bg-darkbg border border-cardborder focus:border-neon rounded-xl px-3 py-2 text-white font-bold text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Wzrost (cm)</label>
+                        <input type="number" id="calc-height" value="178" min="140" max="230" oninput="calculateCalories()" class="w-full bg-darkbg border border-cardborder focus:border-neon rounded-xl px-3 py-2 text-white font-bold text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Wiek (lata)</label>
+                        <input type="number" id="calc-age" value="31" min="16" max="90" oninput="calculateCalories()" class="w-full bg-darkbg border border-cardborder focus:border-neon rounded-xl px-3 py-2 text-white font-bold text-sm outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">Aktywność (PAL)</label>
+                        <select id="calc-pal" onchange="calculateCalories()" class="w-full bg-darkbg border border-cardborder focus:border-neon rounded-xl px-2.5 py-2 text-white font-semibold text-xs sm:text-sm outline-none">
+                            <option value="1.2">1.2 (Brak treningów)</option>
+                            <option value="1.4">1.4 (2-3 treningi)</option>
+                            <option value="1.6" selected>1.6 (4-5 treningów)</option>
+                            <option value="1.8">1.8 (Praca fiz. + sport)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Wybór deficytu -->
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-darkbg p-3 rounded-xl border border-cardborder">
+                    <span class="text-xs font-medium text-slate-300">Wielkość deficytu kalorycznego:</span>
+                    <div class="flex gap-2">
+                        <button onclick="setDeficit(250)" id="def-250" class="def-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-darkbg border border-cardborder text-slate-400">
+                            -250 kcal (Łagodny)
+                        </button>
+                        <button onclick="setDeficit(300)" id="def-300" class="def-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-neon text-darkbg">
+                            -300 kcal (Optymalny)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Wyniki kaloryczne -->
+                <div class="grid grid-cols-3 gap-3 text-center">
+                    <div class="bg-darkbg border border-cardborder rounded-xl p-3">
+                        <div class="text-[11px] text-slate-400 uppercase font-semibold">PPM (Baza)</div>
+                        <div id="res-ppm" class="text-lg sm:text-xl font-extrabold text-slate-200 mt-1">1763 kcal</div>
+                    </div>
+                    <div class="bg-darkbg border border-cardborder rounded-xl p-3">
+                        <div class="text-[11px] text-slate-400 uppercase font-semibold">CPM (Zero)</div>
+                        <div id="res-cpm" class="text-lg sm:text-xl font-extrabold text-slate-200 mt-1">2820 kcal</div>
+                    </div>
+                    <div class="bg-neon/10 border border-neon rounded-xl p-3">
+                        <div class="text-[11px] text-neon uppercase font-bold">CEL: RZEŹBA</div>
+                        <div id="res-target" class="text-lg sm:text-2xl font-black text-neon mt-0.5">2520 kcal</div>
+                    </div>
+                </div>
+
+                <!-- Rozkład Makroskładników -->
+                <div class="bg-darkbg border border-cardborder rounded-xl p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Docelowe Makroskładniki (Dziennie)</span>
+                        <span class="text-[11px] text-neon">Ochrona mięśni na redukcji</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="p-2.5 rounded-lg bg-cardbg border border-cardborder">
+                            <div class="text-xs text-slate-400">Białko (2.0g/kg)</div>
+                            <div id="macro-protein" class="text-base sm:text-lg font-extrabold text-neon mt-0.5">160 g</div>
+                            <div id="macro-protein-kcal" class="text-[11px] text-slate-500">640 kcal</div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-cardbg border border-cardborder">
+                            <div class="text-xs text-slate-400">Tłuszcze (25%)</div>
+                            <div id="macro-fat" class="text-base sm:text-lg font-extrabold text-accentorange mt-0.5">70 g</div>
+                            <div id="macro-fat-kcal" class="text-[11px] text-slate-500">630 kcal</div>
+                        </div>
+                        <div class="p-2.5 rounded-lg bg-cardbg border border-cardborder">
+                            <div class="text-xs text-slate-400">Węglowodany</div>
+                            <div id="macro-carbs" class="text-base sm:text-lg font-extrabold text-sky-400 mt-0.5">313 g</div>
+                            <div id="macro-carbs-kcal" class="text-[11px] text-slate-500">1250 kcal</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checklista Suplementacji i Nawyków -->
+            <div class="bg-cardbg border border-cardborder rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-lg font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-capsules text-neon"></i> Suplementacja & Spontaniczny Ruch
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Codzienna checklista wspierająca regenerację i spalanie.</p>
+                    </div>
+                </div>
+
+                <!-- Licznik Kreatyny -->
+                <div class="bg-darkbg border border-neon/30 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-neon/10 text-neon flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-spoon"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bold text-sm text-white">Monohydrat Kreatyny (5g proszek)</h3>
+                                <span class="text-[10px] font-bold bg-neon/20 text-neon px-2 py-0.5 rounded">PRIORYTET</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-1">Bierz codziennie (również w dni nietreningowe). Chroni mięśnie na deficycie i zwiększa siłę w obwodach.</p>
+                            <div class="text-xs text-slate-300 mt-1.5">
+                                Łącznie odhaczonych dni: <strong id="creatine-total-days" class="text-neon">0</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="toggleCreatineToday()" id="creatine-btn" class="shrink-0 py-2.5 px-4 rounded-xl font-bold text-xs transition flex items-center justify-center gap-2 border">
+                        <!-- Ustawiane przez JS -->
+                    </button>
+                </div>
+
+                <!-- Pozostałe suplementy i NEAT -->
+                <div id="supplements-list" class="space-y-2.5">
+                    <!-- Generowane przez JS -->
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Nawigacja Mobilna (dolny pasek) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-cardbg/95 backdrop-blur-lg border-t border-cardborder px-2 py-2">
+        <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+            <button onclick="switchTab('warmup')" id="nav-mob-warmup" class="tab-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-bold transition tab-active">
+                <i class="fa-solid fa-fire text-base mb-1"></i>
+                <span>Rozgrzewka</span>
+            </button>
+            <button onclick="switchTab('fbw')" id="nav-mob-fbw" class="tab-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-semibold text-slate-400 transition">
+                <i class="fa-solid fa-bolt text-base mb-1"></i>
+                <span>Obwód FBW</span>
+            </button>
+            <button onclick="switchTab('arms')" id="nav-mob-arms" class="tab-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-semibold text-slate-400 transition">
+                <i class="fa-solid fa-hand-fist text-base mb-1"></i>
+                <span>Łapy & Dipy</span>
+            </button>
+            <button onclick="switchTab('diet')" id="nav-mob-diet" class="tab-btn-mob flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-semibold text-slate-400 transition">
+                <i class="fa-solid fa-chart-pie text-base mb-1"></i>
+                <span>Kalorie</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Modal potwierdzenia resetu (zamiast confirm()) -->
+    <div id="reset-modal" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-cardbg border border-cardborder rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+            <div class="w-12 h-12 rounded-full bg-red-500/10 text-red-400 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-rotate-right"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Zresetować dzisiejszy trening?</h3>
+            <p class="text-sm text-slate-400 mt-2">
+                Odznaczy to ćwiczenia z rozgrzewki, wyzeruje licznik obwodów FBW oraz serie na ramiona. Twoje ustawienia kalkulatora i poziom dipów zostaną zachowane.
+            </p>
+            <div class="mt-6 flex items-center gap-3">
+                <button onclick="closeResetModal()" class="flex-1 bg-darkbg hover:bg-slate-800 border border-cardborder text-slate-300 font-semibold py-2.5 rounded-xl text-sm transition">
+                    Anuluj
+                </button>
+                <button onclick="confirmResetSession()" class="flex-1 bg-red-500 hover:bg-red-600 text-white font-bold py-2.5 rounded-xl text-sm transition">
+                    Resetuj
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Powiadomienie Toast -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-neon text-darkbg font-bold text-xs sm:text-sm px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check"></i>
+        <span id="toast-msg">Zapisano!</span>
+    </div>
+
+    <script>
+        // ==================== DANE TRENINGOWE ====================
+        const WARMUP_DATA = [
+            {
+                part: "Część 1: Mobilizacja i Podniesienie Tętna",
+                items: [
+                    { id: "w1", title: "Pajacyki lub bieg w miejscu", reps: "60 sekund", tip: "Użyj timera powyżej. Lekkie tempo na rozruch układu krążenia." },
+                    { id: "w2", title: "Wymachy i krążenia ramion", reps: "10x przód / 10x tył", tip: "Obszerne ruchy, rozluźnij barki i klatkę piersiową." },
+                    { id: "w3", title: "Krążenia i otwieranie bioder", reps: "10x na stronę", tip: "Obszerne krążenia kolanem na zewnątrz i do wewnątrz." },
+                    { id: "w4", title: "„Dzień dobry” bez ciężaru", reps: "10 powtórzeń", tip: "Lekko ugięte kolana, proste plecy, wypchnij biodra mocno w tył." }
+                ]
+            },
+            {
+                part: "Część 2: Aktywacja Gumą Oporową",
+                items: [
+                    { id: "w5", title: "Band Pull-Apart", reps: "15–20 powt.", tip: "Rozciąganie gumy przed klatką na prostych rękach. Ściągaj łopatki – klucz pod dipy i wiosłowanie." },
+                    { id: "w6", title: "Band Face Pulls", reps: "15 powt.", tip: "Przyciągaj gumę do czoła/nosa, łokcie wysoko. Budzi rotatory barków." },
+                    { id: "w7", title: "Band Monster Walk / Sidestep", reps: "12 kroków prawo / 12 lewo", tip: "Guma nad kolanami, lekki półprzysiad. Aktywuje pośladki przed przysiadami i swingami." },
+                    { id: "w8", title: "Overhead Band Dislocates", reps: "10 powt.", tip: "Przenoszenie napiętej gumy nad głową za plecy na prostych rękach." }
+                ]
+            },
+            {
+                part: "Część 3: Aktywacja Dedykowana pod Sprzęt",
+                items: [
+                    { id: "w9", title: "Halo z kettlem 10 kg lub hantlem 5 kg", reps: "5 obrotów w prawo / 5 w lewo", tip: "Krążenie ciężarem ciasno wokół głowy. Genialnie rozgrzewa całą obręcz barkową." },
+                    { id: "w10", title: "Rozgrzewkowe pompki klasyczne", reps: "8–10 powt.", tip: "Kontrolowany ruch, przygotowuje klatkę i tricepsy pod dipy." },
+                    { id: "w11", title: "Lekkie, dynamiczne swingi (1x 10 kg)", reps: "5 powt.", tip: "Dynamiczny wyprost biodra – aktywacja układu nerwowego przed obwodem." }
+                ]
+            }
+        ];
+
+        const FBW_EXERCISES = [
+            {
+                id: "fbw1",
+                num: 1,
+                name: "Goblet Squat (Przysiad)",
+                reps: "15 powtórzeń",
+                muscles: "Nogi, pośladki, brzuch",
+                equipment: "1x Kettel 10 kg",
+                tip: "Trzymaj kettel oburącz przy klatce piersiowej (za 'uszy'). Schodząc w dół, prowadź łokcie między kolana. Plecy proste, pięty doklejone do podłogi."
+            },
+            {
+                id: "fbw2",
+                num: 2,
+                name: "Kettlebell Overhead Press",
+                reps: "10 na stronę",
+                muscles: "Barki, triceps",
+                equipment: "2x Kettel 10 kg",
+                tip: "Możesz wyciskać oba kettle jednocześnie lub naprzemiennie. Mocno zepnij pośladki i brzuch, żeby nie wyginać dolnego odcinka pleców w łuk!"
+            },
+            {
+                id: "fbw3",
+                num: 3,
+                name: "Bent Over Row (Wiosłowanie)",
+                reps: "12 na stronę",
+                muscles: "Plecy, biceps",
+                equipment: "1x Kettel 10 kg",
+                tip: "Oprzyj wolną rękę o kanapę lub własne kolano. Plecy proste jak struna, przyciągaj kettel w kierunku biodra (nie do klatki), prowadząc łokieć blisko ciała."
+            },
+            {
+                id: "fbw4",
+                num: 4,
+                name: "Kettlebell Deadlift (Martwy ciąg)",
+                reps: "20 powtórzeń",
+                muscles: "Tył uda, pośladki, dół pleców",
+                equipment: "2x Kettel 10 kg",
+                tip: "Ustaw kettle po bokach stóp lub między stopami. Ruch zaczyna się od wypchnięcia bioder w tył (hip hinge). Plecy cały czas proste, klatka wypchnięta."
+            },
+            {
+                id: "fbw5",
+                num: 5,
+                name: "Floor Press (Wyciskanie z podłogi)",
+                reps: "12 powtórzeń",
+                muscles: "Klatka piersiowa, triceps",
+                equipment: "2x Kettel 10 kg",
+                tip: "Połóż się na plecach, nogi ugięte w kolanach. Wyciskaj kettle nad klatkę. W dolnej fazie zatrzymaj na ułamek sekundy łokcie na podłodze, bez odbijania."
+            },
+            {
+                id: "fbw6",
+                num: 6,
+                name: "Kettlebell Swings (Single/Double)",
+                reps: "20 powtórzeń",
+                muscles: "Dynamika, kondycja, całe ciało",
+                equipment: "1x lub 2x Kettel 10 kg",
+                tip: "To ruch zawiasowy biodrem, a NIE przysiad! Ręce są tylko jak liny – kettel leci do wysokości klatki dzięki dynamicznemu spięciu pośladków i brzucha."
+            }
+        ];
+
+        const ARMS_EXERCISES = [
+            {
+                id: "arm1",
+                name: "Hammer Curls (Uginanie młotkowe)",
+                equipment: "2x Kettle 10 kg",
+                sets: 3,
+                reps: "10–12 powt.",
+                tip: "Trzymaj kettle za 'uszy' (pionowo), łokcie przyklejone do żeber. Angażuje przedramiona i mięsień ramienny, optycznie pogrubiając ramię."
+            },
+            {
+                id: "arm2",
+                name: "Overhead Extension (Wyciskanie francuskie)",
+                equipment: "1x Kettel 10 kg oburącz",
+                sets: 3,
+                reps: "12–15 powt.",
+                tip: "Chwyć jeden kettel oburącz za kulę, unieś nad głowę i opuszczaj za kark, prostując łokcie do sufitu. Rozciąga długą głowę tricepsa."
+            },
+            {
+                id: "arm3",
+                name: "Uginanie z supinacją",
+                equipment: "2x Hantle 5 kg",
+                sets: 3,
+                reps: "15–20 powt.",
+                tip: "Obracaj nadgarstki wnętrzem dłoni do sufitu podczas podnoszenia. Klucz: opuszczaj ciężar bardzo powoli (pełne 3 sekundy w dół)!"
+            },
+            {
+                id: "arm4",
+                name: "Kickbacks (Wykopy za siebie)",
+                equipment: "2x Hantle 5 kg",
+                sets: 3,
+                reps: "15–20 powt.",
+                tip: "Pochyl tułów (proste plecy), łokcie wysoko przy żebrach. Wyprostuj ręce do tyłu i zatrzymaj na 1 sekundę w pełnym napięciu tricepsa."
+            },
+            {
+                id: "arm5",
+                name: "🔥 FINISHER: Superseria bez przerwy",
+                equipment: "Kettle 10 kg + Masa ciała",
+                sets: 3,
+                reps: "Do upadku (60s przerwy po rundzie)",
+                tip: "Wykonaj uginanie z kettlami do upadku mięśniowego i natychmiast przejdź do pompek diamentowych (dłonie blisko siebie w kształt karo). Odpocznij 60s."
+            }
+        ];
+
+        const DIPS_LEVELS = [
+            {
+                level: 1,
+                weeks: "Tydzień 1–2",
+                title: "Nogi wyprostowane na podłodze",
+                scheme: "3 serie do upadku",
+                desc: "Pięty oparte o podłogę. Dobra baza do opanowania ruchu i stabilizacji na krzesłach."
+            },
+            {
+                level: 2,
+                weeks: "Tydzień 3–4",
+                title: "Nogi na podwyższeniu (kanapa/krzesło)",
+                scheme: "4 serie x 12–15 powt.",
+                desc: "Większy ciężar ciała przeniesiony na ramiona i głębsze rozciągnięcie klatki piersiowej."
+            },
+            {
+                level: 3,
+                weeks: "Tydzień 5–6",
+                title: "Podwyższenie + 10 kg Kettel na udach",
+                scheme: "4 serie x 8–10 powt.",
+                desc: "Połóż jeden kettel 10 kg blisko bioder. Łącznie wyciskasz ~90 kg!"
+            },
+            {
+                level: 4,
+                weeks: "Tydzień 7+",
+                title: "Tempo 4-0-X-0 + 10 kg Kettel",
+                scheme: "4 serie x 6–8 powt.",
+                desc: "4 sekundy powolnego opuszczania, 2 sekundy pauzy na dole i dynamiczne wyjście w górę."
+            }
+        ];
+
+        const SUPPLEMENTS_DATA = [
+            {
+                id: "sup_caf",
+                title: "Kofeina (200 mg / mocna kawa)",
+                badge: "30 min przed treningiem",
+                desc: "Podnosi termogenezę, uwalnia kwasy tłuszczowe i daje energię do ciężkich obwodów na deficycie."
+            },
+            {
+                id: "sup_egcg",
+                title: "Zielona herbata (EGCG)",
+                badge: "W ciągu dnia",
+                desc: "3–4 filiżanki lub ekstrakt. Katechiny wspierają utlenianie tłuszczów i działają antyoksydacyjnie."
+            },
+            {
+                id: "sup_omega",
+                title: "Kwasy Omega-3 (1–2 kaps.)",
+                badge: "Do śniadania",
+                desc: "Wspierają metabolizm tłuszczów i wygaszają stany zapalne po intensywnych treningach."
+            },
+            {
+                id: "sup_neat",
+                title: "NEAT (Spontaniczna aktywność)",
+                badge: "Codzienny nawyk",
+                desc: "Schody zamiast windy, chodzenie podczas rozmów przez telefon, zakupy pieszo – to spala najwięcej kcal poza treningiem!"
+            }
+        ];
+
+        // ==================== STAN APLIKACJI (LOCALSTORAGE) ====================
+        const DEFAULT_STATE = {
+            activeTab: 'warmup',
+            warmupChecked: {},
+            fbwChecked: {},
+            circuitsCompleted: 0,
+            armsSets: { arm1: [false, false, false], arm2: [false, false, false], arm3: [false, false, false], arm4: [false, false, false], arm5: [false, false, false] },
+            dipsLevel: 1,
+            calc: {
+                weight: 80,
+                height: 178,
+                age: 31,
+                pal: 1.6,
+                deficit: 300
+            },
+            creatine: {
+                lastDate: null,
+                totalDays: 0
+            },
+            supplementsChecked: {}
+        };
+
+        let appState = loadState();
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem('kettle_pro_state_v1');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    return { ...DEFAULT_STATE, ...parsed, calc: { ...DEFAULT_STATE.calc, ...(parsed.calc || {}) }, creatine: { ...DEFAULT_STATE.creatine, ...(parsed.creatine || {}) } };
+                }
+            } catch (e) {
+                console.error("Błąd odczytu localStorage:", e);
+            }
+            return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem('kettle_pro_state_v1', JSON.stringify(appState));
+            } catch (e) {
+                console.error("Błąd zapisu localStorage:", e);
+            }
+        }
+
+        // ==================== DŹWIĘK POWIADOMIENIA (WEB AUDIO API) ====================
+        function playBeep() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(880, ctx.currentTime); // A5
+                osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.35);
+                gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.35);
+            } catch (e) {
+                // Ignoruj jeśli przeglądarka zablokuje audio
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        // ==================== NAWIGACJA ZAKŁADEK ====================
+        function switchTab(tabId) {
+            appState.activeTab = tabId;
+            saveState();
+
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Desktop nav
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-400');
+            });
+            const activeDesk = document.getElementById(`nav-desk-${tabId}`);
+            if (activeDesk) {
+                activeDesk.classList.add('tab-active');
+                activeDesk.classList.remove('text-slate-400');
+            }
+
+            // Mobile nav
+            document.querySelectorAll('.tab-btn-mob').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-400');
+            });
+            const activeMob = document.getElementById(`nav-mob-${tabId}`);
+            if (activeMob) {
+                activeMob.classList.add('tab-active');
+                activeMob.classList.remove('text-slate-400');
+            }
+        }
+
+        // ==================== LOGIKA ROZGRZEWKI ====================
+        let warmupInterval = null;
+        let warmupSeconds = 60;
+
+        function formatTime(sec) {
+            const m = Math.floor(sec / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function toggleWarmupTimer() {
+            const btn = document.getElementById('warmup-timer-btn');
+            const card = document.getElementById('warmup-timer-card');
+
+            if (warmupInterval) {
+                clearInterval(warmupInterval);
+                warmupInterval = null;
+                btn.innerHTML = '<i class="fa-solid fa-play mr-1"></i> Wznów';
+                card.classList.remove('timer-running');
+            } else {
+                if (warmupSeconds <= 0) warmupSeconds = 60;
+                btn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i> Pauza';
+                card.classList.add('timer-running');
+                warmupInterval = setInterval(() => {
+                    warmupSeconds--;
+                    document.getElementById('warmup-timer-display').textContent = formatTime(warmupSeconds);
+                    if (warmupSeconds <= 0) {
+                        clearInterval(warmupInterval);
+                        warmupInterval = null;
+                        btn.innerHTML = '<i class="fa-solid fa-play mr-1"></i> Start';
+                        card.classList.remove('timer-running');
+                        playBeep();
+                        showToast('60 sekund minęło! Lecisz dalej z rozgrzewką.');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetWarmupTimer() {
+            if (warmupInterval) {
+                clearInterval(warmupInterval);
+                warmupInterval = null;
+            }
+            warmupSeconds = 60;
+            document.getElementById('warmup-timer-display').textContent = formatTime(warmupSeconds);
+            document.getElementById('warmup-timer-btn').innerHTML = '<i class="fa-solid fa-play mr-1"></i> Start';
+            document.getElementById('warmup-timer-card').classList.remove('timer-running');
+        }
+
+        function renderWarmup() {
+            const container = document.getElementById('warmup-list');
+            container.innerHTML = '';
+            let totalItems = 0;
+            let checkedCount = 0;
+
+            WARMUP_DATA.forEach(group => {
+                const groupEl = document.createElement('div');
+                groupEl.className = 'bg-cardbg border border-cardborder rounded-2xl p-4 sm:p-5 space-y-3';
+                
+                let itemsHtml = `<h3 class="text-sm font-bold text-neon uppercase tracking-wider border-b border-cardborder pb-2.5">${group.part}</h3><div class="space-y-2.5 pt-1">`;
+                
+                group.items.forEach(item => {
+                    totalItems++;
+                    const isChecked = !!appState.warmupChecked[item.id];
+                    if (isChecked) checkedCount++;
+
+                    itemsHtml += `
+                        <label class="flex items-start gap-3.5 p-3 rounded-xl bg-darkbg border ${isChecked ? 'border-neon/40 opacity-75' : 'border-cardborder hover:border-slate-700'} cursor-pointer transition select-none">
+                            <input type="checkbox" class="checkbox-custom hidden" ${isChecked ? 'checked' : ''} onchange="toggleWarmupItem('${item.id}')">
+                            <div class="w-6 h-6 rounded-lg border-2 border-slate-600 flex items-center justify-center shrink-0 mt-0.5 transition">
+                                <svg class="w-3.5 h-3.5 text-darkbg hidden stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="font-bold text-sm ${isChecked ? 'line-through text-slate-400' : 'text-white'}">${item.title}</span>
+                                    <span class="text-xs font-bold text-neon bg-neon/10 px-2 py-0.5 rounded-md">${item.reps}</span>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-1">${item.tip}</p>
+                            </div>
+                        </label>
+                    `;
+                });
+
+                itemsHtml += `</div>`;
+                groupEl.innerHTML = itemsHtml;
+                container.appendChild(groupEl);
+            });
+
+            document.getElementById('warmup-progress-text').textContent = `${checkedCount} / ${totalItems}`;
+        }
+
+        function toggleWarmupItem(id) {
+            appState.warmupChecked[id] = !appState.warmupChecked[id];
+            saveState();
+            renderWarmup();
+        }
+
+        // ==================== LOGIKA TRENINGU OBWODOWEGO FBW ====================
+        let restInterval = null;
+        let restSeconds = 90;
+
+        function startRestTimer(seconds) {
+            if (restInterval) clearInterval(restInterval);
+            restSeconds = seconds;
+            const display = document.getElementById('rest-timer-display');
+            const card = document.getElementById('rest-timer-card');
+            
+            display.textContent = formatTime(restSeconds);
+            display.classList.add('text-neon');
+            card.classList.add('timer-running');
+
+            restInterval = setInterval(() => {
+                restSeconds--;
+                display.textContent = formatTime(restSeconds);
+                if (restSeconds <= 0) {
+                    clearInterval(restInterval);
+                    restInterval = null;
+                    display.classList.remove('text-neon');
+                    card.classList.remove('timer-running');
+                    playBeep();
+                    showToast('Koniec przerwy! Wchodzisz w kolejny obwód!');
+                }
+            }, 1000);
+        }
+
+        function stopRestTimer() {
+            if (restInterval) {
+                clearInterval(restInterval);
+                restInterval = null;
+            }
+            const display = document.getElementById('rest-timer-display');
+            display.textContent = "01:30";
+            display.classList.remove('text-neon');
+            document.getElementById('rest-timer-card').classList.remove('timer-running');
+        }
+
+        function renderFBW() {
+            document.getElementById('circuit-count').textContent = appState.circuitsCompleted;
+            const container = document.getElementById('fbw-exercises-list');
+            container.innerHTML = '';
+
+            FBW_EXERCISES.forEach(ex => {
+                const isChecked = !!appState.fbwChecked[ex.id];
+                const card = document.createElement('div');
+                card.className = `bg-cardbg border ${isChecked ? 'border-neon/50' : 'border-cardborder'} rounded-2xl p-4 transition`;
+                
+                card.innerHTML = `
+                    <div class="flex items-start gap-3.5">
+                        <label class="cursor-pointer mt-0.5 shrink-0 select-none">
+                            <input type="checkbox" class="checkbox-custom hidden" ${isChecked ? 'checked' : ''} onchange="toggleFBWItem('${ex.id}')">
+                            <div class="w-7 h-7 rounded-xl border-2 border-slate-600 flex items-center justify-center transition">
+                                <svg class="w-4 h-4 text-darkbg hidden stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                        </label>
+                        
+                        <div class="flex-1 min-w-0">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="font-bold text-base ${isChecked ? 'line-through text-slate-400' : 'text-white'}">
+                                    <span class="text-neon mr-1">#${ex.num}</span> ${ex.name}
+                                </h3>
+                                <span class="text-xs font-extrabold bg-neon text-darkbg px-2.5 py-1 rounded-lg">${ex.reps}</span>
+                            </div>
+                            
+                            <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-slate-400">
+                                <span class="bg-darkbg px-2 py-0.5 rounded border border-cardborder"><i class="fa-solid fa-bullseye text-accentorange mr-1"></i>${ex.muscles}</span>
+                                <span class="bg-darkbg px-2 py-0.5 rounded border border-cardborder"><i class="fa-solid fa-weight-hanging text-neon mr-1"></i>${ex.equipment}</span>
+                            </div>
+
+                            <details class="mt-2.5 group">
+                                <summary class="text-xs font-semibold text-slate-400 hover:text-neon cursor-pointer list-none flex items-center gap-1 select-none">
+                                    <i class="fa-solid fa-circle-info"></i> Wskazówka techniczna
+                                    <i class="fa-solid fa-chevron-down text-[10px] transition-transform group-open:rotate-180"></i>
+                                </summary>
+                                <p class="text-xs text-slate-300 bg-darkbg p-3 rounded-xl border border-cardborder mt-2 leading-relaxed">
+                                    ${ex.tip}
+                                </p>
+                            </details>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleFBWItem(id) {
+            appState.fbwChecked[id] = !appState.fbwChecked[id];
+            saveState();
+            renderFBW();
+        }
+
+        function completeCircuit() {
+            appState.circuitsCompleted++;
+            // Resetujemy checkboxy ćwiczeń na kolejny obwód dla wygody
+            appState.fbwChecked = {};
+            saveState();
+            renderFBW();
+            startRestTimer(90);
+            showToast(`Obwód #${appState.circuitsCompleted} ukończony! Start 90s przerwy.`);
+        }
+
+        function adjustCircuit(delta) {
+            appState.circuitsCompleted = Math.max(0, appState.circuitsCompleted + delta);
+            saveState();
+            renderFBW();
+        }
+
+        // ==================== LOGIKA RAMION & DIPÓW ====================
+        let armsInterval = null;
+        let armsSeconds = 60;
+
+        function startArmsTimer(seconds) {
+            if (armsInterval) clearInterval(armsInterval);
+            armsSeconds = seconds;
+            const display = document.getElementById('arms-timer-display');
+            const card = document.getElementById('arms-timer-card');
+            display.textContent = formatTime(armsSeconds);
+            display.classList.add('text-neon');
+            card.classList.add('timer-running');
+
+            armsInterval = setInterval(() => {
+                armsSeconds--;
+                display.textContent = formatTime(armsSeconds);
+                if (armsSeconds <= 0) {
+                    clearInterval(armsInterval);
+                    armsInterval = null;
+                    display.classList.remove('text-neon');
+                    card.classList.remove('timer-running');
+                    playBeep();
+                    showToast('60s przerwy minęło! Kolejna seria.');
+                }
+            }, 1000);
+        }
+
+        function stopArmsTimer() {
+            if (armsInterval) {
+                clearInterval(armsInterval);
+                armsInterval = null;
+            }
+            const display = document.getElementById('arms-timer-display');
+            display.textContent = "01:00";
+            display.classList.remove('text-neon');
+            document.getElementById('arms-timer-card').classList.remove('timer-running');
+        }
+
+        function renderArmsAndDips() {
+            // Render ćwiczeń na ramiona
+            const armsContainer = document.getElementById('arms-exercises-list');
+            armsContainer.innerHTML = '';
+
+            ARMS_EXERCISES.forEach(ex => {
+                const setsStatus = appState.armsSets[ex.id] || [false, false, false];
+                const allDone = setsStatus.every(Boolean);
+
+                const card = document.createElement('div');
+                card.className = `bg-cardbg border ${allDone ? 'border-neon/50' : 'border-cardborder'} rounded-2xl p-4 space-y-3`;
+
+                let setsButtons = '';
+                setsStatus.forEach((done, idx) => {
+                    setsButtons += `
+                        <button onclick="toggleArmSet('${ex.id}', ${idx})" class="flex-1 py-2 px-3 rounded-xl font-bold text-xs border transition flex items-center justify-center gap-1.5 ${done ? 'bg-neon text-darkbg border-neon' : 'bg-darkbg text-slate-300 border-cardborder hover:border-slate-600'}">
+                            <i class="fa-solid ${done ? 'fa-check' : 'fa-circle-dot'}"></i> Seria ${idx + 1}
+                        </button>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex flex-wrap items-start justify-between gap-2">
+                        <div>
+                            <h3 class="font-bold text-sm sm:text-base text-white">${ex.name}</h3>
+                            <div class="text-xs text-slate-400 mt-0.5">${ex.equipment} • <strong class="text-neon">${ex.reps}</strong></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-300 bg-darkbg p-2.5 rounded-xl border border-cardborder">${ex.tip}</p>
+                    <div class="flex items-center gap-2 pt-1">
+                        ${setsButtons}
+                    </div>
+                `;
+                armsContainer.appendChild(card);
+            });
+
+            // Render poziomów dipów
+            const dipsContainer = document.getElementById('dips-levels-container');
+            dipsContainer.innerHTML = '';
+
+            DIPS_LEVELS.forEach(lvl => {
+                const isSelected = appState.dipsLevel === lvl.level;
+                const el = document.createElement('div');
+                el.onclick = () => selectDipsLevel(lvl.level);
+                el.className = `cursor-pointer rounded-xl p-4 border transition select-none ${isSelected ? 'bg-neon/10 border-neon shadow-lg shadow-neon/5' : 'bg-darkbg border-cardborder hover:border-slate-600'}`;
+                
+                el.innerHTML = `
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[11px] font-bold uppercase tracking-wider ${isSelected ? 'text-neon' : 'text-slate-400'}">Poziom ${lvl.level} • ${lvl.weeks}</span>
+                        ${isSelected ? '<span class="text-xs font-bold bg-neon text-darkbg px-2 py-0.5 rounded-md"><i class="fa-solid fa-check mr-1"></i>Aktywny</span>' : ''}
+                    </div>
+                    <h4 class="font-bold text-sm text-white">${lvl.title}</h4>
+                    <div class="text-xs font-extrabold text-accentorange mt-1">${lvl.scheme}</div>
+                    <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${lvl.desc}</p>
+                `;
+                dipsContainer.appendChild(el);
+            });
+        }
+
+        function toggleArmSet(exId, setIdx) {
+            appState.armsSets[exId][setIdx] = !appState.armsSets[exId][setIdx];
+            saveState();
+            renderArmsAndDips();
+        }
+
+        function selectDipsLevel(lvl) {
+            appState.dipsLevel = lvl;
+            saveState();
+            renderArmsAndDips();
+            showToast(`Ustawiono Poziom ${lvl} progresji dipów!`);
+        }
+
+        // ==================== LOGIKA KALKULATORA KALORII I SUPLEMENTÓW ====================
+        function initDietTab() {
+            document.getElementById('calc-weight').value = appState.calc.weight;
+            document.getElementById('calc-height').value = appState.calc.height;
+            document.getElementById('calc-age').value = appState.calc.age;
+            document.getElementById('calc-pal').value = appState.calc.pal;
+            
+            updateDeficitButtons();
+            calculateCalories();
+            renderSupplements();
+        }
+
+        function setDeficit(val) {
+            appState.calc.deficit = val;
+            saveState();
+            updateDeficitButtons();
+            calculateCalories();
+        }
+
+        function updateDeficitButtons() {
+            [250, 300].forEach(d => {
+                const btn = document.getElementById(`def-${d}`);
+                if (appState.calc.deficit === d) {
+                    btn.className = "def-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-neon text-darkbg transition";
+                } else {
+                    btn.className = "def-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-darkbg border border-cardborder text-slate-400 hover:text-white transition";
+                }
+            });
+        }
+
+        function calculateCalories() {
+            const weight = parseFloat(document.getElementById('calc-weight').value) || 80;
+            const height = parseFloat(document.getElementById('calc-height').value) || 178;
+            const age = parseFloat(document.getElementById('calc-age').value) || 31;
+            const pal = parseFloat(document.getElementById('calc-pal').value) || 1.6;
+            const deficit = appState.calc.deficit || 300;
+
+            appState.calc = { weight, height, age, pal, deficit };
+            saveState();
+
+            // Wzór Mifflina-St Jeora dla mężczyzny: (10 * waga) + (6.25 * wzrost) - (5 * wiek) + 5
+            const ppm = Math.round((10 * weight) + (6.25 * height) - (5 * age) + 5);
+            const cpm = Math.round(ppm * pal);
+            const targetKcal = Math.max(1500, cpm - deficit);
+
+            // Makroskładniki pod rzeźbę: Białko 2.0g / kg m.c., Tłuszcze 25% kalorii, reszta Węglowodany
+            const proteinG = Math.round(weight * 2.0);
+            const proteinKcal = proteinG * 4;
+
+            const fatKcal = Math.round(targetKcal * 0.25);
+            const fatG = Math.round(fatKcal / 9);
+
+            const carbsKcal = Math.max(0, targetKcal - proteinKcal - fatKcal);
+            const carbsG = Math.round(carbsKcal / 4);
+
+            document.getElementById('res-ppm').textContent = `${ppm} kcal`;
+            document.getElementById('res-cpm').textContent = `${cpm} kcal`;
+            document.getElementById('res-target').textContent = `${targetKcal} kcal`;
+
+            document.getElementById('macro-protein').textContent = `${proteinG} g`;
+            document.getElementById('macro-protein-kcal').textContent = `${proteinKcal} kcal`;
+            
+            document.getElementById('macro-fat').textContent = `${fatG} g`;
+            document.getElementById('macro-fat-kcal').textContent = `${fatKcal} kcal`;
+            
+            document.getElementById('macro-carbs').textContent = `${carbsG} g`;
+            document.getElementById('macro-carbs-kcal').textContent = `${carbsKcal} kcal`;
+        }
+
+        function getTodayStr() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        function toggleCreatineToday() {
+            const today = getTodayStr();
+            if (appState.creatine.lastDate === today) {
+                appState.creatine.lastDate = null;
+                appState.creatine.totalDays = Math.max(0, appState.creatine.totalDays - 1);
+            } else {
+                appState.creatine.lastDate = today;
+                appState.creatine.totalDays++;
+                showToast('Brawo! Dzisiejsza dawka 5g kreatyny odhaczona.');
+            }
+            saveState();
+            renderSupplements();
+        }
+
+        function renderSupplements() {
+            const today = getTodayStr();
+            const takenToday = appState.creatine.lastDate === today;
+            const cBtn = document.getElementById('creatine-btn');
+            
+            document.getElementById('creatine-total-days').textContent = appState.creatine.totalDays;
+
+            if (takenToday) {
+                cBtn.className = "shrink-0 py-2.5 px-4 rounded-xl font-bold text-xs transition flex items-center justify-center gap-2 bg-neon text-darkbg border border-neon";
+                cBtn.innerHTML = '<i class="fa-solid fa-check-circle"></i> Wzięte dzisiaj!';
+            } else {
+                cBtn.className = "shrink-0 py-2.5 px-4 rounded-xl font-bold text-xs transition flex items-center justify-center gap-2 bg-cardbg hover:bg-slate-800 text-white border border-cardborder hover:border-neon";
+                cBtn.innerHTML = '<i class="fa-regular fa-circle"></i> Oznacz 5g dzisiaj';
+            }
+
+            const listContainer = document.getElementById('supplements-list');
+            listContainer.innerHTML = '';
+
+            SUPPLEMENTS_DATA.forEach(item => {
+                const isChecked = !!appState.supplementsChecked[item.id];
+                const label = document.createElement('label');
+                label.className = `flex items-start gap-3 p-3.5 rounded-xl bg-darkbg border ${isChecked ? 'border-neon/40 opacity-80' : 'border-cardborder hover:border-slate-700'} cursor-pointer transition select-none`;
+                
+                label.innerHTML = `
+                    <input type="checkbox" class="checkbox-custom hidden" ${isChecked ? 'checked' : ''} onchange="toggleSupplement('${item.id}')">
+                    <div class="w-6 h-6 rounded-lg border-2 border-slate-600 flex items-center justify-center shrink-0 mt-0.5 transition">
+                        <svg class="w-3.5 h-3.5 text-darkbg hidden stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-bold text-sm ${isChecked ? 'line-through text-slate-400' : 'text-white'}">${item.title}</span>
+                            <span class="text-[11px] font-semibold text-slate-300 bg-cardbg px-2 py-0.5 rounded border border-cardborder">${item.badge}</span>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1">${item.desc}</p>
+                    </div>
+                `;
+                listContainer.appendChild(label);
+            });
+        }
+
+        function toggleSupplement(id) {
+            appState.supplementsChecked[id] = !appState.supplementsChecked[id];
+            saveState();
+            renderSupplements();
+        }
+
+        // ==================== MODAL RESETOWANIA SESJI ====================
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmResetSession() {
+            appState.warmupChecked = {};
+            appState.fbwChecked = {};
+            appState.circuitsCompleted = 0;
+            appState.armsSets = { arm1: [false, false, false], arm2: [false, false, false], arm3: [false, false, false], arm4: [false, false, false], arm5: [false, false, false] };
+            appState.supplementsChecked = {};
+            
+            resetWarmupTimer();
+            stopRestTimer();
+            stopArmsTimer();
+            
+            saveState();
+            renderWarmup();
+            renderFBW();
+            renderArmsAndDips();
+            renderSupplements();
+            closeResetModal();
+            showToast('Sesja treningowa została zresetowana!');
+        }
+
+        // ==================== INICJALIZACJA APLIKACJI ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderWarmup();
+            renderFBW();
+            renderArmsAndDips();
+            initDietTab();
+            switchTab(appState.activeTab || 'warmup');
+        });
+    </script>
+</body>
+</html>
+```
