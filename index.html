@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+<DOCTYPE html>
 <html lang="pl" class="dark">
 <head><link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#f97316">
@@ -36,7 +35,15 @@
         }
     </script>
     <style>
-        body {
+        body {<div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white transition-opacity duration-500">
+  <img src="./11.png" alt="Logo" class="w-28 h-28 mb-4 rounded-2xl object-contain">
+  <h1 class="text-3xl font-extrabold tracking-wider text-orange-500">DAWAJ REMIŚ</h1>
+  <p class="text-sm text-slate-400 mt-2">Wchodzisz na obroty...</p>
+  <button id="close-splash" class="mt-6 px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 font-semibold text-white">
+    Zaczynamy
+  </button>
+</div>
+
             background-color: #0b0f19;
             color: #f8fafc;
             -webkit-tap-highlight-color: transparent;
