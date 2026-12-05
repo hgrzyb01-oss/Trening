@@ -1292,6 +1292,27 @@
             switchTab(appState.activeTab || 'warmup');
         });
     </script>
-</body>
+</body><!-- START SKRYPTU EKRANU POWITALNEGO -->
+<script>
+  (function () {
+    const splash = document.getElementById('splash-screen');
+    const closeBtn = document.getElementById('close-splash');
+    if (!splash) return;
+
+    function hideSplash() {
+      splash.classList.add('opacity-0', 'pointer-events-none');
+      setTimeout(() => splash.remove(), 500);
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', hideSplash);
+    }
+
+    // Automatyczne zamknięcie po 2 sekundach
+    setTimeout(hideSplash, 2000);
+  })();
+</script>
+<!-- KONIEC SKRYPTU EKRANU POWITALNEGO -->
+
 </html>
 
