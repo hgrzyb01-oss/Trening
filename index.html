@@ -1,19 +1,20 @@
-<DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pl" class="dark">
-<head><link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#f97316">
-<<link rel="apple-touch-icon" href="./11.png">
-
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KETTLE PRO // Twój Asystent Treningowy</title>
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#f97316">
+    <link rel="apple-touch-icon" href="./11.png">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome dla ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -34,16 +35,9 @@
             }
         }
     </script>
-    <style>
-        body {<div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white transition-opacity duration-500">
-  <img src="./11.png" alt="Logo" class="w-28 h-28 mb-4 rounded-2xl object-contain">
-  <h1 class="text-3xl font-extrabold tracking-wider text-orange-500">DAWAJ REMIŚ</h1>
-  <p class="text-sm text-slate-400 mt-2">Wchodzisz na obroty...</p>
-  <button id="close-splash" class="mt-6 px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 font-semibold text-white">
-    Zaczynamy
-  </button>
-</div>
 
+    <style>
+        body {
             background-color: #0b0f19;
             color: #f8fafc;
             -webkit-tap-highlight-color: transparent;
@@ -83,29 +77,19 @@
             animation: pulse-border 1.5s infinite;
         }
     </style>
-</head><!-- START SKRYPTU EKRANU POWITALNEGO -->
-<script>
-  (function () {
-    const splash = document.getElementById('splash-screen');
-    const closeBtn = document.getElementById('close-splash');
-    if (!splash) return;
-
-    function hideSplash() {
-      splash.classList.add('opacity-0', 'pointer-events-none');
-      setTimeout(() => splash.remove(), 500);
-    }
-
-    if (closeBtn) {
-      closeBtn.addEventListener('click', hideSplash);
-    }
-
-    // Automatyczne zamknięcie po 2 sekundach
-    setTimeout(hideSplash, 2000);
-  })();
-</script>
-<!-- KONIEC SKRYPTU EKRANU POWITALNEGO -->
+</head>
 
 <body class="min-h-screen flex flex-col pb-24 md:pb-8">
+
+    <!-- Ekran powitalny na start aplikacji -->
+    <div id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-slate-950 text-white transition-opacity duration-500 px-6 text-center">
+        <img src="./11.png" alt="Logo" class="w-28 h-28 mb-4 rounded-2xl object-contain">
+        <h1 class="text-3xl font-extrabold tracking-wider text-orange-500">DAWAJ REMIŚ</h1>
+        <p class="text-sm text-slate-400 mt-2">Wchodzisz na obroty...</p>
+        <button id="close-splash" class="mt-6 px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 font-semibold text-white transition">
+            Zaczynamy
+        </button>
+    </div>
 
     <!-- Nagłówek aplikacji -->
     <header class="sticky top-0 z-30 bg-darkbg/90 backdrop-blur-md border-b border-cardborder px-4 py-3">
@@ -119,7 +103,7 @@
                     <p class="text-xs text-slate-400 mt-0.5">Cel: Rzeźba • 2x10kg KB + Hantle + Guma</p>
                 </div>
             </div>
-            
+
             <button onclick="openResetModal()" class="text-xs font-medium text-slate-400 hover:text-red-400 bg-cardbg border border-cardborder hover:border-red-500/40 px-3 py-2 rounded-xl transition flex items-center gap-1.5">
                 <i class="fa-solid fa-rotate-right"></i>
                 <span class="hidden sm:inline">Resetuj sesję</span>
@@ -129,7 +113,7 @@
 
     <!-- Główna zawartość -->
     <main class="flex-1 max-w-4xl w-full mx-auto px-4 pt-5">
-        
+
         <!-- Nawigacja Desktopowa (górna) -->
         <nav class="hidden md:grid grid-cols-4 gap-2 bg-cardbg p-1.5 rounded-2xl border border-cardborder mb-6">
             <button onclick="switchTab('warmup')" id="nav-desk-warmup" class="tab-btn py-2.5 px-4 rounded-xl font-semibold text-sm transition flex items-center justify-center gap-2 tab-active">
@@ -189,7 +173,7 @@
 
         <!-- ==================== SEKCJA 2: TRENING OBWODOWY FBW ==================== -->
         <section id="tab-fbw" class="tab-content hidden space-y-6">
-            
+
             <!-- Panel sterowania obwodami i timerem przerwy -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- Licznik obwodów -->
@@ -205,7 +189,7 @@
                             <span class="text-lg font-bold text-slate-500">/ 5</span>
                         </div>
                     </div>
-                    
+
                     <div class="mt-4 pt-4 border-t border-cardborder flex items-center gap-2">
                         <button onclick="completeCircuit()" class="flex-1 bg-neon hover:bg-neonhover text-darkbg font-extrabold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-neon/10">
                             <i class="fa-solid fa-check-double"></i> Zakończ obwód (+1)
@@ -257,7 +241,7 @@
 
         <!-- ==================== SEKCJA 3: RAMIONA & DIPY ==================== -->
         <section id="tab-arms" class="tab-content hidden space-y-6">
-            
+
             <!-- Stoper 60s dla ramion -->
             <div id="arms-timer-card" class="bg-cardbg border border-cardborder rounded-2xl p-4 flex items-center justify-between gap-4">
                 <div class="flex items-center gap-3">
@@ -321,7 +305,7 @@
 
         <!-- ==================== SEKCJA 4: KALORIE & SUPLEMENTY ==================== -->
         <section id="tab-diet" class="tab-content hidden space-y-6">
-            
+
             <!-- Kalkulator Mifflina-St Jeora -->
             <div class="bg-cardbg border border-cardborder rounded-2xl p-5 space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -748,7 +732,7 @@
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
                 osc.type = 'sine';
-                osc.frequency.setValueAtTime(880, ctx.currentTime); // A5
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
                 osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.35);
                 gain.gain.setValueAtTime(0.3, ctx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
@@ -778,7 +762,6 @@
             document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
             document.getElementById(`tab-${tabId}`).classList.remove('hidden');
 
-            // Desktop nav
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.classList.remove('tab-active');
                 btn.classList.add('text-slate-400');
@@ -789,7 +772,6 @@
                 activeDesk.classList.remove('text-slate-400');
             }
 
-            // Mobile nav
             document.querySelectorAll('.tab-btn-mob').forEach(btn => {
                 btn.classList.remove('tab-active');
                 btn.classList.add('text-slate-400');
@@ -859,9 +841,9 @@
             WARMUP_DATA.forEach(group => {
                 const groupEl = document.createElement('div');
                 groupEl.className = 'bg-cardbg border border-cardborder rounded-2xl p-4 sm:p-5 space-y-3';
-                
+
                 let itemsHtml = `<h3 class="text-sm font-bold text-neon uppercase tracking-wider border-b border-cardborder pb-2.5">${group.part}</h3><div class="space-y-2.5 pt-1">`;
-                
+
                 group.items.forEach(item => {
                     totalItems++;
                     const isChecked = !!appState.warmupChecked[item.id];
@@ -907,7 +889,7 @@
             restSeconds = seconds;
             const display = document.getElementById('rest-timer-display');
             const card = document.getElementById('rest-timer-card');
-            
+
             display.textContent = formatTime(restSeconds);
             display.classList.add('text-neon');
             card.classList.add('timer-running');
@@ -946,7 +928,7 @@
                 const isChecked = !!appState.fbwChecked[ex.id];
                 const card = document.createElement('div');
                 card.className = `bg-cardbg border ${isChecked ? 'border-neon/50' : 'border-cardborder'} rounded-2xl p-4 transition`;
-                
+
                 card.innerHTML = `
                     <div class="flex items-start gap-3.5">
                         <label class="cursor-pointer mt-0.5 shrink-0 select-none">
@@ -955,7 +937,7 @@
                                 <svg class="w-4 h-4 text-darkbg hidden stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
                             </div>
                         </label>
-                        
+
                         <div class="flex-1 min-w-0">
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <h3 class="font-bold text-base ${isChecked ? 'line-through text-slate-400' : 'text-white'}">
@@ -963,7 +945,7 @@
                                 </h3>
                                 <span class="text-xs font-extrabold bg-neon text-darkbg px-2.5 py-1 rounded-lg">${ex.reps}</span>
                             </div>
-                            
+
                             <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-slate-400">
                                 <span class="bg-darkbg px-2 py-0.5 rounded border border-cardborder"><i class="fa-solid fa-bullseye text-accentorange mr-1"></i>${ex.muscles}</span>
                                 <span class="bg-darkbg px-2 py-0.5 rounded border border-cardborder"><i class="fa-solid fa-weight-hanging text-neon mr-1"></i>${ex.equipment}</span>
@@ -993,7 +975,6 @@
 
         function completeCircuit() {
             appState.circuitsCompleted++;
-            // Resetujemy checkboxy ćwiczeń na kolejny obwód dla wygody
             appState.fbwChecked = {};
             saveState();
             renderFBW();
@@ -1046,7 +1027,6 @@
         }
 
         function renderArmsAndDips() {
-            // Render ćwiczeń na ramiona
             const armsContainer = document.getElementById('arms-exercises-list');
             armsContainer.innerHTML = '';
 
@@ -1081,7 +1061,6 @@
                 armsContainer.appendChild(card);
             });
 
-            // Render poziomów dipów
             const dipsContainer = document.getElementById('dips-levels-container');
             dipsContainer.innerHTML = '';
 
@@ -1090,7 +1069,7 @@
                 const el = document.createElement('div');
                 el.onclick = () => selectDipsLevel(lvl.level);
                 el.className = `cursor-pointer rounded-xl p-4 border transition select-none ${isSelected ? 'bg-neon/10 border-neon shadow-lg shadow-neon/5' : 'bg-darkbg border-cardborder hover:border-slate-600'}`;
-                
+
                 el.innerHTML = `
                     <div class="flex items-center justify-between mb-1.5">
                         <span class="text-[11px] font-bold uppercase tracking-wider ${isSelected ? 'text-neon' : 'text-slate-400'}">Poziom ${lvl.level} • ${lvl.weeks}</span>
@@ -1123,7 +1102,7 @@
             document.getElementById('calc-height').value = appState.calc.height;
             document.getElementById('calc-age').value = appState.calc.age;
             document.getElementById('calc-pal').value = appState.calc.pal;
-            
+
             updateDeficitButtons();
             calculateCalories();
             renderSupplements();
@@ -1157,12 +1136,10 @@
             appState.calc = { weight, height, age, pal, deficit };
             saveState();
 
-            // Wzór Mifflina-St Jeora dla mężczyzny: (10 * waga) + (6.25 * wzrost) - (5 * wiek) + 5
             const ppm = Math.round((10 * weight) + (6.25 * height) - (5 * age) + 5);
             const cpm = Math.round(ppm * pal);
             const targetKcal = Math.max(1500, cpm - deficit);
 
-            // Makroskładniki pod rzeźbę: Białko 2.0g / kg m.c., Tłuszcze 25% kalorii, reszta Węglowodany
             const proteinG = Math.round(weight * 2.0);
             const proteinKcal = proteinG * 4;
 
@@ -1178,10 +1155,10 @@
 
             document.getElementById('macro-protein').textContent = `${proteinG} g`;
             document.getElementById('macro-protein-kcal').textContent = `${proteinKcal} kcal`;
-            
+
             document.getElementById('macro-fat').textContent = `${fatG} g`;
             document.getElementById('macro-fat-kcal').textContent = `${fatKcal} kcal`;
-            
+
             document.getElementById('macro-carbs').textContent = `${carbsG} g`;
             document.getElementById('macro-carbs-kcal').textContent = `${carbsKcal} kcal`;
         }
@@ -1208,7 +1185,7 @@
             const today = getTodayStr();
             const takenToday = appState.creatine.lastDate === today;
             const cBtn = document.getElementById('creatine-btn');
-            
+
             document.getElementById('creatine-total-days').textContent = appState.creatine.totalDays;
 
             if (takenToday) {
@@ -1226,7 +1203,7 @@
                 const isChecked = !!appState.supplementsChecked[item.id];
                 const label = document.createElement('label');
                 label.className = `flex items-start gap-3 p-3.5 rounded-xl bg-darkbg border ${isChecked ? 'border-neon/40 opacity-80' : 'border-cardborder hover:border-slate-700'} cursor-pointer transition select-none`;
-                
+
                 label.innerHTML = `
                     <input type="checkbox" class="checkbox-custom hidden" ${isChecked ? 'checked' : ''} onchange="toggleSupplement('${item.id}')">
                     <div class="w-6 h-6 rounded-lg border-2 border-slate-600 flex items-center justify-center shrink-0 mt-0.5 transition">
@@ -1269,11 +1246,11 @@
             appState.circuitsCompleted = 0;
             appState.armsSets = { arm1: [false, false, false], arm2: [false, false, false], arm3: [false, false, false], arm4: [false, false, false], arm5: [false, false, false] };
             appState.supplementsChecked = {};
-            
+
             resetWarmupTimer();
             stopRestTimer();
             stopArmsTimer();
-            
+
             saveState();
             renderWarmup();
             renderFBW();
@@ -1292,27 +1269,25 @@
             switchTab(appState.activeTab || 'warmup');
         });
     </script>
-</body><!-- START SKRYPTU EKRANU POWITALNEGO -->
-<script>
-  (function () {
-    const splash = document.getElementById('splash-screen');
-    const closeBtn = document.getElementById('close-splash');
-    if (!splash) return;
 
-    function hideSplash() {
-      splash.classList.add('opacity-0', 'pointer-events-none');
-      setTimeout(() => splash.remove(), 500);
-    }
+    <!-- Obsługa ekranu powitalnego -->
+    <script>
+        (function () {
+            const splash = document.getElementById('splash-screen');
+            const closeBtn = document.getElementById('close-splash');
+            if (!splash) return;
 
-    if (closeBtn) {
-      closeBtn.addEventListener('click', hideSplash);
-    }
+            function hideSplash() {
+                splash.classList.add('opacity-0', 'pointer-events-none');
+                setTimeout(() => splash.remove(), 500);
+            }
 
-    // Automatyczne zamknięcie po 2 sekundach
-    setTimeout(hideSplash, 2000);
-  })();
-</script>
-<!-- KONIEC SKRYPTU EKRANU POWITALNEGO -->
+            if (closeBtn) {
+                closeBtn.addEventListener('click', hideSplash);
+            }
 
+            setTimeout(hideSplash, 2000);
+        })();
+    </script>
+</body>
 </html>
-
