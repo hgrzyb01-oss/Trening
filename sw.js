@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kettle-pro-v6';
+const CACHE_NAME = 'kettle-pro-v7';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
